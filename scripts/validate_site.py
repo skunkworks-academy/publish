@@ -48,14 +48,7 @@ else:
         "main",
         "homeView",
         "signinView",
-        "appView",
-        "publicActions",
-        "appActions",
-        "menuButton",
-        "sidebar",
-        "signOut",
-        "microsoftSignIn",
-        "authStatus",
+        "publicActions", "previewBatch", "publishBatch", "batchStatus", "signOut",
     }
     missing = sorted(required_ids - parser.ids)
     if missing:
@@ -64,21 +57,14 @@ else:
     required_text = [
         "From learning brief to approved release.",
         "Open publishing workspace",
-        "Publishing dashboard",
-        "function init()",
-        "init();",
-        "https://portal.skunkworksacademy.com/",
-        "https://publish.skunkworksacademy.com/#app/dashboard",
-        "buildPortalAuthUrl",
-        "window.location.assign(buildPortalAuthUrl())",
-        "returnUrl",
-        "source",
+        'src="/release/client.js"', 'id="publishBatch" class="btn primary" disabled',
     ]
     for value in required_text:
         if value not in html:
             errors.append(f"Missing expected landing/application content: {value}")
 
     forbidden_text = [
+        "data-demo", "buildPortalAuthUrl", 'id="appView"',
         "Microsoft Entra ID connection is not configured in this static MVP",
         "alert('",
         'alert("',
@@ -111,4 +97,4 @@ if errors:
     sys.exit(1)
 
 print("Publish site validation passed.")
-print("Validated landing, Portal authentication handoff, return routing, fallback routes, custom domain and Pages safeguards.")
+print("Validated landing, release entry controls, fallback routes, custom domain and Pages safeguards.")
