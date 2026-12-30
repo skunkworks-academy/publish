@@ -59,7 +59,7 @@ function updateReadiness() {
   const percentage = Math.round((complete / checklistItems.length) * 100);
   $('metricReadiness').textContent = `${percentage}%`;
   const ready = complete === checklistItems.length && state.stageIndex === stages.length - 1;
-  $('createReleaseButton').disabled = !ready;
+  $('createReleaseButton').disabled = true;
   $('releaseBadge').textContent = ready ? 'Ready for release' : 'Not ready';
   $('releaseBadge').classList.toggle('ready', ready);
 }
@@ -130,7 +130,5 @@ $('addAssetButton').addEventListener('click', () => {
   renderAssets();
 });
 
-$('createReleaseButton').addEventListener('click', () => {
-  const date = new Intl.DateTimeFormat('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
-  $('releaseMessage').textContent = `Release v0.1.0 recorded on ${date}. Production integration will persist this record and trigger the deployment workflow.`;
-});
+$('createReleaseButton').disabled=true;
+$('releaseMessage').textContent='Use Release management in the publishing workspace.';
