@@ -1,4 +1,5 @@
 import {PublicClientApplication} from './msal.js'
+import {validatePreview,formatPreview} from './preview-contract.mjs'
 const clientId='e22672ae-61a6-434e-b135-3360557819ec'
 const scope='api://'+clientId+'/access_as_user'
 const auth=new PublicClientApplication({auth:{clientId,authority:'https://login.microsoftonline.com/338a8916-80d9-467c-a94a-7f61d04ef7d5',redirectUri:'https://publish.skunkworksacademy.com/release/auth.html'},cache:{cacheLocation:'memoryStorage'}})
@@ -14,9 +15,7 @@ async function run(){
   output.textContent='Microsoft sign-in completed. Reading Dataverse…'
   const r=await fetch('https://api.skunkworksacademy.com/api/release',{method:'GET',headers:{Authorization:'Bearer '+login.accessToken},cache:'no-store',redirect:'error'})
   if(!r.ok)throw Error(String(r.status))
-  const {results,version,id,publicationEnabled}=await r.json()
-  if(!Array.isArray(results)||results.length!==4||!version||!id||publicationEnabled!==false||!results.every(c=>['absent','verified','conflict'].includes(c.status)))throw Error('contract')
-  output.textContent=results.map(c=>c.code+' · '+(c.title??'No matching Dataverse record')+' · Duration: not recorded · '+c.status).join('\n')+'\nRead-only preview. Publication disabled.\nReference '+id
+  output.textContent=formatPreview(validatePreview(await r.json()))
  }catch(e){
   output.textContent=e.errorCode?'Microsoft sign-in failed. '+e.errorCode:e.message==='503'?'Release configuration or Dataverse access unavailable.':['401','403'].includes(e.message)?'Publisher access could not be verified.':'Unable to verify the live batch. Publication remains disabled.'
  }finally{preview.disabled=false;publish.disabled=true}
